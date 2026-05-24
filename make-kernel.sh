@@ -39,7 +39,7 @@ then
     exit 2
 fi
 
-cp arch/x86/boot/bzImage $(start)/microvm.bzImage &&  \
-    cp .config $(start)/microvm.config && \
-    cp System.map $(start)/microvm.System.map && \
+cp arch/x86/boot/bzImage "$start/microvm.bzImage" &&  \
+    cp .config "$start/microvm.config" && \
+    cp System.map "$start/microvm.System.map" && \
     echo "Copied kernel files" || exit 3
