@@ -4,6 +4,8 @@ on: [push]
 jobs:
   Build-Linux-Kernel:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     container:
       image: alpine:3.22
     steps:
