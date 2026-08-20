@@ -655,12 +655,12 @@ next one:
 46:M 01 Jan 1970 00:00:01.184 # Failed creating the event loop. Error message: 'Function not implemented'
 ```
 
-Where the fucntion not implemetned is:
+Where the function not implemented is:
 ```
 epoll_create(1024)                      = -1 ENOSYS (Function not implemented)
 ```
 
-Aftert sorting out futex wasn't enabled and now this onem I realised it was
+After sorting out futex wasn't enabled and now this one I realised it was
 because an expert user section was enabled, rather than try to find the config
 that enables it, I simply went back and turned off the expert user setting
 which keeps Futex support enabled (as turning the expert setting on essentially
@@ -707,7 +707,10 @@ start time to was 1.04 seconds.
 
 ### Future
 Where to go next from this:
-- Build a `ext3` filesystem image of the contents of the container so it can be
+- Explore the idea of using EROFS - (Enhanced Read-Only File System) for either
+  the root file system or additional appliances as well as maybe Overlay FS for
+  providing write-layer.
+  - Build a `ext3` filesystem image of the contents of the container so it can be
   provided to system separated and mounted to `/app_root`.
 - Going too far into containers, i.e. enable cgroups and namespaces to allow
   container to work such that `runc` does as per my previous experiment.
