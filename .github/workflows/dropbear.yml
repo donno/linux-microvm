@@ -10,9 +10,11 @@ jobs:
     container:
       image: alpine:3.22
     steps:
-      - run: echo "Job running on ${{ runner.os }} because ${{ github.event_name }} event from ${{ github.repository }} at ${{ github.ref }}"
+      - run: echo "Job running on ${{ runner.os }} because ${{ github.event_name }} event from ${{ github.repository }} at ${GITHUB_REF}"
       - name: Check out repository code
         uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - run: sh ./make-dropbear.sh ..
       - name: Upload distributions
         uses: actions/upload-artifact@v7
