@@ -36,9 +36,10 @@ else
 fi
 
 # Apply patches for building on Alpine.
-git -c user.name=Git -c user.email=git@example.com am "$start/patches/uml/"
+git -c user.name=Git -c user.email=git@example.com am "$start/patches/uml/"*
 
 echo Building the Linux Kernel.
+make -j4 ARCH=um
 make -j4 modules ARCH=um
 if [ $? != 0 ];
 then
