@@ -1,0 +1,28 @@
+name: Build User Mode Linux
+run-name: ${{ github.actor }} is building Linux Kernel as User Mode Linux on GitHub
+# https://www.kernel.org/doc/html/v7.4/virt/uml/user_mode_linux_howto_v2.html
+on: [push]
+jobs:
+  Build-User-Mode-Linux:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    container:
+      image: alpine:3.22
+    steps:
+      - run: echo "Job running on ${{ runner.os }} because ${{ github.event_name }} event from ${{ github.repository }} at ${GITHUB_REF}"
+      - name: Check out repository code
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: sh ./make-uml.sh
+      - name: Upload distributions
+        uses: actions/upload-artifact@v7
+        with:
+          name: uml
+          path: |
+            linux-uml
+            uml.config
+            uml.System.map
+
+# TODO: Make a 'release' version which publishes the file as a release.

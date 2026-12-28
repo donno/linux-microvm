@@ -1,0 +1,25 @@
+From 2d002585bc19c469de8f571af89d34bde3bda94f Mon Sep 17 00:00:00 2001
+From: Donno <darkdonno@gmail.com>
+Date: Mon, 28 Dec 2026 06:29:41 +0000
+Subject: [PATCH 1/2] Account for different defaults for Alpine's GCC.
+
+---
+ arch/um/kernel/skas/Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/um/kernel/skas/Makefile b/arch/um/kernel/skas/Makefile
+index 3384be426..8f8a3a0f3 100644
+--- a/arch/um/kernel/skas/Makefile
++++ b/arch/um/kernel/skas/Makefile
+@@ -27,7 +27,7 @@ quiet_cmd_stub_exe = STUB_EXE $@
+ 			   $(filter-out $(UM_GPROF_OPT) $(UM_GCOV_OPT),$(KBUILD_CFLAGS)) $(STUB_EXE_LDFLAGS) \
+ 			   $(filter %.o,$^)
+ 
+-STUB_EXE_LDFLAGS = -Wl,-n -static
++STUB_EXE_LDFLAGS = -Wl,-n -static -no-pie
+ 
+ targets += stub_exe.dbg stub_exe $(stub_exe_objs-y)
+ 
+-- 
+2.56.1
+
